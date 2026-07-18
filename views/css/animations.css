@@ -1,0 +1,128 @@
+/* ==========================================================
+   Kredelys — animations.css
+   Wiederverwendbare Animationen & Scroll-Reveal-Klassen
+   ========================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Keyframes ---------- */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(48px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-48px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes auroraDrift {
+    0% { background-position: 0% 0%, 100% 100%; }
+    100% { background-position: 10% 8%, 90% 92%; }
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(31, 169, 122, 0.4); }
+    100% { box-shadow: 0 0 0 16px rgba(31, 169, 122, 0); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes checkDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* ---------- Reveal-on-scroll: initial state ---------- */
+  [data-reveal] {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  [data-reveal="fade"] { animation: none; }
+  [data-reveal="up"] { transform: translateY(36px); }
+  [data-reveal="left"] { transform: translateX(48px); }
+  [data-reveal="right"] { transform: translateX(-48px); }
+  [data-reveal="zoom"] { transform: scale(0.92); }
+
+  /* ---------- Reveal-on-scroll: active state (JS toggles this) ---------- */
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Staggered reveal via inline custom property --delay (set by JS or inline style) */
+  [data-reveal].is-visible { transition-delay: var(--delay, 0s); }
+
+  .float-anim { animation: floatY 5s ease-in-out infinite; }
+
+  /* Hero background subtle parallax handled via JS transform, this just enables it */
+  .parallax-el { will-change: transform; }
+}
+
+/* Reduced-motion: everything appears instantly, no motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- Hover interactions (not gated by reduced-motion) ---------- */
+.icon-animated svg { transition: transform 0.35s ease; }
+.feature-card:hover .icon-animated svg { transform: rotate(-8deg) scale(1.08); }
+
+.btn-primary .btn-arrow { transition: transform 0.3s ease; }
+.btn-primary:hover .btn-arrow { transform: translateX(4px); }
+
+/* ---------- Loading spinner (form submission) ---------- */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2.5px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+/* ---------- Success checkmark ---------- */
+.success-check {
+  width: 96px; height: 96px;
+  margin: 0 auto var(--space-4);
+}
+.success-check circle {
+  fill: none;
+  stroke: var(--color-green-500);
+  stroke-width: 3;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: checkDraw 0.8s ease forwards;
+}
+.success-check path {
+  fill: none;
+  stroke: var(--color-green-500);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: checkDraw 0.5s ease 0.7s forwards;
+}
+
+/* ---------- Progress bar fill transition (multi-step form) ---------- */
+.form-progress-fill {
+  transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Section fade-in on load (hero) ---------- */
+.hero-grid > * { animation: slideUp 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-grid > *:nth-child(2) { animation-delay: 0.15s; }

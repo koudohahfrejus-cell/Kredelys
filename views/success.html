@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anfrage erfolgreich gesendet | Kredelys</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .success-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(120% 120% at 50% 0%, #16335A 0%, var(--color-navy-900) 60%, #081426 100%);
+    padding: var(--space-4);
+    text-align: center;
+  }
+  .success-box {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6) var(--space-5);
+    max-width: 540px;
+    box-shadow: var(--shadow-card);
+  }
+  .success-box h1 { margin-bottom: var(--space-2); }
+  .success-box p { margin-bottom: var(--space-2); }
+  .success-actions { display: flex; gap: var(--space-2); justify-content: center; margin-top: var(--space-4); flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="success-shell">
+  <div class="success-box" data-reveal="zoom">
+    <svg class="success-check" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45"/>
+      <path d="M30 52 L45 66 L72 34"/>
+    </svg>
+    <span class="eyebrow" style="justify-content:center;">Antrag übermittelt</span>
+    <h1>Danke für Ihre Kreditanfrage.</h1>
+    <p>Ihre Anfrage wurde erfolgreich übermittelt.</p>
+    <p>Unser Berater wird Sie schnellstmöglich kontaktieren.</p>
+    <p>Vielen Dank für Ihr Vertrauen.</p>
+    <div class="success-actions">
+      <a href="index.html" class="btn btn-outline-navy">Zur Startseite</a>
+      <a href="kontakt.html" class="btn btn-primary">Kontakt aufnehmen</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
